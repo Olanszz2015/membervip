@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>V-HACK VIP | Tata Surya</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #03050a;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 12px;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* container 9:16 */
+    .phone-frame {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 9 / 16;
+      background: radial-gradient(circle at 20% 20%, #0a1120, #020108);
+      border-radius: 48px;
+      box-shadow: 0 30px 50px rgba(0, 150, 255, 0.3), 0 0 0 2px rgba(0, 180, 255, 0.4);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* animated moving background (corak bergerak) */
+    .bg-stars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .stars-layer {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+                  radial-gradient(2px 2px at 80px 120px, #b0e0ff, transparent),
+                  radial-gradient(3px 3px at 150px 70px, #4d88ff, transparent),
+                  radial-gradient(1px 1px at 230px 20px, #ffffff, transparent),
+                  radial-gradient(2px 2px at 40px 200px, #8ab4f8, transparent),
+                  radial-gradient(2px 2px at 300px 160px, #ffffff, transparent);
+      background-size: 300px 300px;
+      animation: drift 35s infinite linear;
+      opacity: 0.7;
+    }
+
+    .stars-layer2 {
+      position: absolute;
+      width: 250%;
+      height: 250%;
+      background: radial-gradient(2px 2px at 10px 90px, #9cc9ff, transparent),
+                  radial-gradient(2px 2px at 180px 40px, #ffffff, transparent),
+                  radial-gradient(3px 3px at 90px 180px, #3a6ea5, transparent),
+                  radial-gradient(1px 1px at 270px 250px, #ffffff, transparent);
+      background-size: 280px 280px;
+      animation: drift 45s infinite reverse linear;
+      opacity: 0.6;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-15%, -15%); }
+    }
+
+    /* main content layers */
+    .screen {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 16px;
+      color: #e0f0ff;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #00a6ff #0a0f1c;
+    }
+
+    .screen::-webkit-scrollbar {
+      width: 4px;
+    }
+    .screen::-webkit-scrollbar-thumb {
+      background: #00a6ff;
+      border-radius: 10px;
+    }
+
+    /* logo video area */
+    .logo-video-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .video-logo-box {
+      width: 100%;
+      max-width: 260px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 0 25px rgba(220, 20, 60, 0.7), 0 8px 20px black;
+      border: 2px solid rgba(255, 70, 70, 0.8);
+      margin-top: 5px;
+    }
+
+    .video-logo-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* persegi 19:6 bayangan merah dibelakang logo */
+    .red-shadow-frame {
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      right: -6px;
+      bottom: -6px;
+      background: transparent;
+      border: 2px solid rgba(255, 0, 0, 0.5);
+      border-radius: 28px;
+      box-shadow: 0 0 30px rgba(255, 0, 0, 0.8), inset 0 0 12px rgba(255, 0, 0, 0.4);
+      z-index: -1;
+    }
+
+    .title-web {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 8px 0 12px;
+      text-shadow: 0 0 15px #00a6ff, 0 0 35px #0044ff;
+      background: linear-gradient(180deg, #a0d0ff 0%, #3b6eff 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-family: 'Creepster', 'Zombie', 'Poppins', cursive;
+      filter: drop-shadow(0 6px 6px black);
+      transform: rotate(-0.5deg);
+      word-break: break-word;
+    }
+
+    .small-logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin: 5px 0;
+    }
+
+    .small-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #00c8ff;
+    }
+
+    .link-text {
+      color: #b8e2ff;
+      font-size: 0.8rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 12px;
+      background: rgba(8, 20, 40, 0.85);
+      border: 1px solid #2f4f8f;
+      border-radius: 20px;
+      color: white;
+      font-size: 0.9rem;
+      outline: none;
+      backdrop-filter: blur(8px);
+      transition: 0.2s;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    input::placeholder {
+      color: #8a9bb5;
+      font-style: italic;
+    }
+
+    .btn {
+      background: linear-gradient(145deg, #002244, #001122);
+      border: 1px solid #2e5a88;
+      color: #c0e0ff;
+      padding: 14px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      box-shadow: 0 5px 15px rgba(0,160,255,0.4);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .goggle-btn, .facebook-btn {
+      flex: 1;
+      background: #0b1a2f;
+    }
+
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: -300px;
+      background: rgba(0, 10, 30, 0.9);
+      border-left: 4px solid #00a6ff;
+      padding: 12px 18px;
+      border-radius: 20px 0 0 20px;
+      color: white;
+      backdrop-filter: blur(16px);
+      transition: right 0.4s ease;
+      z-index: 999;
+      font-weight: bold;
+      box-shadow: 0 0 25px cyan;
+    }
+
+    .loading-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #00091c;
+      border: 2px solid #00b7ff;
+      border-radius: 32px;
+      padding: 28px;
+      text-align: center;
+      z-index: 1000;
+      box-shadow: 0 0 60px #003cff;
+      backdrop-filter: blur(20px);
+      width: 260px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .music-control {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .btn-small {
+      padding: 8px 18px;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+<div class="phone-frame">
+  <div class="bg-stars">
+    <div class="stars-layer"></div>
+    <div class="stars-layer2"></div>
+  </div>
+
+  <div class="screen" id="mainScreen">
+    <!-- LOGO VIDEO -->
+    <div class="logo-video-container">
+      <div style="position: relative; display: flex; justify-content: center; width: 100%;">
+        <div class="video-logo-box" id="logoVideoBox">
+          <div class="red-shadow-frame"></div>
+          <video autoplay loop muted playsinline>
+            <source src="https://files.catbox.moe/8izoc1.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <h1 class="title-web">V-HACK VIP</h1>
+    </div>
+
+    <!-- CHANNEL & WHATSAPP -->
+    <div class="small-logo-row">
+      <img src="https://files.catbox.moe/3yjgo9.png" class="small-logo" alt="logo">
+      <a href="https://whatsapp.com/channel/0029Vb8H6RtICVfd4oZAqL42" target="_blank" class="link-text">CHANNEL</a>
+    </div>
+    <div class="small-logo-row">
+      <img src="https://files.catbox.moe/3yjgo9.png" class="small-logo" alt="logo">
+      <a href="https://wa.me/628212036038" target="_blank" class="link-text">WHATSAPP</a>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-group">
+      <input type="email" id="emailInput" placeholder="📧 contoh : Olansze43@gmail.com">
+    </div>
+    <div class="form-group">
+      <input type="password" id="passwordInput" placeholder="🔐 Password">
+    </div>
+    <div class="form-group">
+      <input type="text" id="ipInput" placeholder="🌐 IP Korban (xxx.xxx.xxx.xxx)">
+    </div>
+    <div class="form-group">
+      <input type="text" id="kotaInput" placeholder="🏙️ Kota (contoh: Badung)">
+    </div>
+
+    <div class="btn-group">
+      <button class="btn goggle-btn" id="goggleBtn">🔍 GOGGLE</button>
+      <button class="btn facebook-btn" id="facebookBtn">📘 FACEBOOK</button>
+    </div>
+
+    <div class="form-group">
+      <input type="text" id="negaraInput" placeholder="🌍 Negara (Indonesian)">
+    </div>
+
+    <button class="btn" id="lanjutBtn">🚀 LANJUT</button>
+    <button class="btn" id="masukBtn" style="margin-top: 8px;">🚀 MASUK</button>
+
+    <div class="music-control">
+      <button class="btn btn-small" id="musicToggle">🎶 SOUND RIMEX</button>
+      <div id="musicStatus" style="font-size:0.75rem; margin-top:4px;">🔴 OFF</div>
+    </div>
+    <div style="margin-top: 10px; text-align: center;">
+      <a href="https://t.me/Alyaakiding" target="_blank" style="color:#7fb4e0;">✉️ DEVELOP</a>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING SCREEN (untuk MASUK) -->
+<div id="loadingOverlay" class="loading-modal hidden">
+  <video id="loadingVideo" width="200" autoplay loop muted playsinline style="border-radius: 20px;">
+    <source src="https://files.catbox.moe/mp0920.mp4" type="video/mp4">
+  </video>
+  <button id="lewatiBtn" class="btn" style="margin-top:12px;">⏩ LEWATI</button>
+</div>
+
+<!-- NOTIFICATION -->
+<div id="notification" class="notification">⚠️ PLEASE WAIT</div>
+
+<!-- Audio element -->
+<audio id="bgmAudio" loop preload="none">
+  <source src="https://files.catbox.moe/vi9hfr.mp4" type="audio/mp4">
+</audio>
+
+<script>
+  (function() {
+    // Elements
+    const email = document.getElementById('emailInput');
+    const password = document.getElementById('passwordInput');
+    const ip = document.getElementById('ipInput');
+    const kota = document.getElementById('kotaInput');
+    const negara = document.getElementById('negaraInput');
+    const goggleBtn = document.getElementById('goggleBtn');
+    const facebookBtn = document.getElementById('facebookBtn');
+    const lanjutBtn = document.getElementById('lanjutBtn');
+    const masukBtn = document.getElementById('masukBtn');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const loadingVideo = document.getElementById('loadingVideo');
+    const lewatiBtn = document.getElementById('lewatiBtn');
+    const notification = document.getElementById('notification');
+    const musicToggle = document.getElementById('musicToggle');
+    const musicStatus = document.getElementById('musicStatus');
+    const bgm = document.getElementById('bgmAudio');
+
+    let selectedPlatform = null;
+    let musicActive = false;
+
+    // notification helper
+    function showNotif(text, isSuccess = false) {
+      notification.textContent = text;
+      notification.style.right = '20px';
+      notification.style.borderLeftColor = isSuccess ? '#00ff88' : '#ffaa00';
+      setTimeout(() => {
+        notification.style.right = '-300px';
+      }, 3000);
+    }
+
+    // validasi form
+    function validateFields(fields) {
+      for (let f of fields) {
+        if (!f.value.trim()) {
+          f.style.border = '2px solid red';
+          f.style.boxShadow = '0 0 15px red';
+          return false;
+        } else {
+          f.style.border = '1px solid #2f4f8f';
+          f.style.boxShadow = 'none';
+        }
+      }
+      return true;
+    }
+
+    // reset validasi visual
+    function clearValidation() {
+      [email, password, ip, kota, negara].forEach(el => {
+        el.style.border = '1px solid #2f4f8f';
+        el.style.boxShadow = 'none';
+      });
+    }
+
+    // Simulasi progress notif
+    function fakeProgress(callback, duration = 2500) {
+      let percent = 0;
+      const step = 5;
+      const interval = duration / (100/step);
+      notification.style.right = '20px';
+      const timer = setInterval(() => {
+        percent += step;
+        if (percent >= 100) {
+          percent = 100;
+          clearInterval(timer);
+          notification.textContent = `SUCCEED ✅ (100%)`;
+          notification.style.borderLeftColor = '#00ff88';
+          setTimeout(() => { notification.style.right = '-300px'; }, 1500);
+          if (callback) callback();
+        } else {
+          notification.textContent = `PLEASE WAIT ⚠️ ${percent}%`;
+        }
+      }, interval);
+    }
+
+    // Goggle / Facebook pilih
+    goggleBtn.addEventListener('click', () => {
+      if (!validateFields([email, password, ip, kota])) {
+        showNotif('⚠️ MASUKAN EMAIL/PASSWORD/IP/KOTA TERLEBIH DAHULU');
+        return;
+      }
+      selectedPlatform = 'GOGGLE';
+      fakeProgress(() => {
+        showNotif('GOGGLE SELECTED ✅', true);
+      });
+    });
+
+    facebookBtn.addEventListener('click', () => {
+      if (!validateFields([email, password, ip, kota])) {
+        showNotif('⚠️ MASUKAN EMAIL/PASSWORD/IP/KOTA TERLEBIH DAHULU');
+        return;
+      }
+      selectedPlatform = 'FACEBOOK';
+      fakeProgress(() => {
+        showNotif('FACEBOOK SELECTED ✅', true);
+      });
+    });
+
+    // LANJUT
+    lanjutBtn.addEventListener('click', () => {
+      if (!selectedPlatform) {
+        showNotif('⚠️ PILIH GOGGLE ATAU FACEBOOK DULU');
+        return;
+      }
+      if (!validateFields([email, password, ip, kota, negara])) {
+        showNotif('⚠️ LENGKAPI SEMUA DATA TERLEBIH DAHULU');
+        return;
+      }
+
+      // loading kecil ditengah (notif modal simulasi)
+      notification.textContent = 'SABAR SEDANG LOADING 🚀 0%';
+      notification.style.right = '20px';
+      let percent = 0;
+      const interval = setInterval(() => {
+        percent += 7;
+        if (percent >= 100) {
+          percent = 100;
+          clearInterval(interval);
+          const messages = [
+            'AKUN FAILED',
+            'AKUN TELAH DI DELATE',
+            'AKUN TERBLOKIR',
+            'AKUN TIDAK TERSEDIA',
+            'AKUN SUCCESSFULLY BREAKED'
+          ];
+          const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+          notification.textContent = `${randomMsg} ✅`;
+          notification.style.borderLeftColor = '#ffaa00';
+          setTimeout(() => { notification.style.right = '-300px'; }, 3500);
+        } else {
+          notification.textContent = `SABAR SEDANG LOADING 🚀 ${percent}%`;
+        }
+      }, 200);
+    });
+
+    // MASUK button
+    masukBtn.addEventListener('click', () => {
+      loadingOverlay.classList.remove('hidden');
+      loadingVideo.play().catch(()=>{});
+      // auto hide setelah 5 detik simulasi
+      setTimeout(() => {
+        if (!loadingOverlay.classList.contains('hidden')) {
+          loadingOverlay.classList.add('hidden');
+          loadingVideo.pause();
+          showNotif('MASUK KE MENU UTAMA ✅', true);
+        }
+      }, 5000);
+    });
+
+    lewatiBtn.addEventListener('click', () => {
+      loadingOverlay.classList.add('hidden');
+      loadingVideo.pause();
+      showNotif('LANGSUNG KE MENU UTAMA ⚡', true);
+    });
+
+    // Music toggle
+    musicToggle.addEventListener('click', () => {
+      if (musicActive) {
+        bgm.pause();
+        musicActive = false;
+        musicStatus.textContent = '🔴 MUSIC SUCCESSFULLY TURNED OFF';
+        musicStatus.style.color = '#ff6666';
+      } else {
+        bgm.play().then(() => {
+          musicActive = true;
+          musicStatus.textContent = '🟢 MUSIC SUCCESSFULLY ACTIVATED';
+          musicStatus.style.color = '#88ff88';
+        }).catch(() => {
+          showNotif('Gagal memutar musik');
+        });
+      }
+    });
+
+    // Additional: klik develop external handled by anchor
+
+    // Prepopulate random kota example
+    kota.value = 'Badung ' + Math.floor(Math.random() * 90 + 10);
+  })();
+</script>
+</body>
+</html>
+```
